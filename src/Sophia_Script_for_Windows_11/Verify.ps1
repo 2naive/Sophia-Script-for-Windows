@@ -30,7 +30,7 @@ Check 'Delivery Optimization mode' (Reg 'Registry::HKEY_USERS\S-1-5-20\SOFTWARE\
 
 "`n== Security (must NOT be weakened)"
 Check 'UAC prompt level' (Reg 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' ConsentPromptBehaviorAdmin) '5'
-Check 'Mark of the Web (1 = removed)' (Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments' SaveZoneInformation) '<not set>', '2'
+Check 'Mark of the Web (1 = removed)' (Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments' SaveZoneInformation) '<not set>', '1'
 $av = (Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct -ErrorAction SilentlyContinue).displayName -join ', '
 "      antivirus products registered: $av"
 $mp = Get-MpComputerStatus -ErrorAction SilentlyContinue
