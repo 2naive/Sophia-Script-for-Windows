@@ -706,7 +706,7 @@ RestartDeviceAfterUpdate -Disable
 
 # Manually adjust active hours (default value)
 # Вручную изменять период активности для этого устройства (значение по умолчанию)
-ActiveHours -Manually
+# ActiveHours -Manually
 
 # Do not get the latest updates as soon as they're available (default value)
 # Не получать последние обновления, как только они будут доступны (значение по умолчанию)
@@ -726,7 +726,7 @@ Hibernation -Enable
 
 # Set power plan to "High performance". Not recommended for laptops
 # Установить схему управления питанием на "Высокая производительность". Не рекомендуется для ноутбуков
-PowerPlan -High
+# PowerPlan -High
 
 # Set power plan to "Balanced" (default value)
 # Установить схему управления питанием на "Сбалансированная" (значение по умолчанию)
@@ -766,7 +766,7 @@ AppsLanguageSwitch -Enable
 
 # Change the location of user folders to the default values. User files and folders won't be moved to the new location
 # Изменить расположение пользовательских папок на значения по умолчанию. Пользовательские файлы и папки не будут перемещены в новое расположение
-Set-UserShellFolderLocation -Default
+# Set-UserShellFolderLocation -Default
 
 # Save screenshots on the Desktop when pressing Windows+PrtScr or using Windows+Shift+S
 # Сохранять скриншоты по нажатию Windows+PrtScr или Windows+Shift+S на рабочий стол
@@ -802,7 +802,7 @@ F1HelpPage -Disable
 
 # Enable Num Lock at startup
 # Включить Num Lock при загрузке
-NumLock -Enable
+# NumLock -Enable
 
 # Disable Num Lock at startup (default value)
 # Выключить Num Lock при загрузке (значение по умолчанию)
@@ -1038,7 +1038,7 @@ DefenderSandbox -Enable
 
 # Enable logging of running processes, including their arguments, and PowerShell scripts, and create the custom "Process Creation" view in Event Viewer
 # Включить журналирование запущенных процессов, включая их аргументы, и скриптов PowerShell, а также создать настраиваемое представление "Создание процесса" в Просмотре событий
-EventViewerCustomView -Enable
+# EventViewerCustomView -Enable
 
 # Disable logging of running processes, including their arguments, and PowerShell scripts, and remove the custom "Process Creation" view from Event Viewer (default value)
 # Выключить журналирование запущенных процессов, включая их аргументы, и скриптов PowerShell, а также удалить настраиваемое представление "Создание процесса" из Просмотра событий (значение по умолчанию)
