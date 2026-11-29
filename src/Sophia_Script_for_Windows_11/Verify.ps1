@@ -30,7 +30,8 @@ Check 'Delivery Optimization mode' (Reg 'Registry::HKEY_USERS\S-1-5-20\SOFTWARE\
 
 "`n== Security (must NOT be weakened)"
 Check 'UAC prompt level' (Reg 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' ConsentPromptBehaviorAdmin) '5'
-Check 'Mark of the Web (1 = removed)' (Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments' SaveZoneInformation) '<not set>', '1'
+# Deliberate choice: downloaded files are not marked as coming from the internet
+Check 'Mark of the Web removed (by design)' (Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments' SaveZoneInformation) '1'
 $av = (Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct -ErrorAction SilentlyContinue).displayName -join ', '
 "      antivirus products registered: $av"
 $mp = Get-MpComputerStatus -ErrorAction SilentlyContinue
@@ -42,7 +43,18 @@ Check 'Defender cloud protection (2 = on)' "$($pref.MAPSReporting)" '2'
 Check 'Defender sample submission (2 = never)' "$($pref.SubmitSamplesConsent)" '2'
 $bl = Get-BitLockerVolume -MountPoint $env:SystemDrive -ErrorAction SilentlyContinue
 Check 'BitLocker protection' "$($bl.ProtectionStatus)" 'On'
-"      BitLocker volume status: $($bl.VolumeStatus)"
+"      BitLocker volume status: $($bl.VolumeStatus), method: $($bl.EncryptionMethod)"
+# Startup PIN is expected on laptops only (see BitLocker-PIN.ps1)
+if (Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue) {
+    Check 'BitLocker startup PIN' "$([bool]($bl.KeyProtector | Where-Object KeyProtectorType -eq 'TpmPin'))" 'True'
+}
+# Same value msinfo32 shows: NtQuerySystemInformation, class 202 (SystemDmaGuardPolicyInformation)
+$dma = try {
+    $t = Add-Type -Name DmaGuard -Namespace Win32 -PassThru -ErrorAction Stop -MemberDefinition '[DllImport("ntdll.dll")] public static extern int NtQuerySystemInformation(int c, out byte v, int len, out int ret);'
+    [byte]$v = 0; $ret = 0
+    if ($t::NtQuerySystemInformation(202, [ref]$v, 1, [ref]$ret) -ne 0) { 'unknown' } elseif ($v -ne 0) { 'On' } else { 'Off' }
+} catch { 'unknown' }
+Check 'Kernel DMA Protection' $dma 'On'
 
 "`n== Extras.ps1"
 Check 'activity: publish' (Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System' PublishUserActivities) '0'
