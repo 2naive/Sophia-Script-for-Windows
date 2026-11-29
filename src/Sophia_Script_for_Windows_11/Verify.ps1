@@ -38,6 +38,8 @@ Check 'Defender real-time protection' "$($mp.RealTimeProtectionEnabled)" 'True'
 $pref = Get-MpPreference -ErrorAction SilentlyContinue
 Check 'Defender network protection' "$($pref.EnableNetworkProtection)" '1'
 Check 'Defender PUA protection' "$($pref.PUAProtection)" '1'
+Check 'Defender cloud protection (2 = on)' "$($pref.MAPSReporting)" '2'
+Check 'Defender sample submission (2 = never)' "$($pref.SubmitSamplesConsent)" '2'
 $bl = Get-BitLockerVolume -MountPoint $env:SystemDrive -ErrorAction SilentlyContinue
 Check 'BitLocker protection' "$($bl.ProtectionStatus)" 'On'
 "      BitLocker volume status: $($bl.VolumeStatus)"
@@ -56,6 +58,8 @@ Check 'device companion apps blocked' (Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Wi
 Check 'env POWERSHELL_TELEMETRY_OPTOUT' "$([Environment]::GetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', 'Machine'))" '1'
 Check 'env DOTNET_CLI_TELEMETRY_OPTOUT' "$([Environment]::GetEnvironmentVariable('DOTNET_CLI_TELEMETRY_OPTOUT', 'Machine'))" '1'
 Check 'env DO_NOT_TRACK' "$([Environment]::GetEnvironmentVariable('DO_NOT_TRACK', 'Machine'))" '1'
+Check 'Visual Studio telemetry opt-in' (Reg 'HKLM:\SOFTWARE\Policies\Microsoft\VisualStudio\SQM' OptIn) '0'
+Check 'Hyper-V' "$((Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All -ErrorAction SilentlyContinue).State)" 'Enabled'
 
 "`n== Updates and restarts"
 $au = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU'
