@@ -13,7 +13,8 @@
         { "PackageIdentifier": "Python.Python.3.13" },
         { "PackageIdentifier": "OpenJS.NodeJS.LTS" },
         { "PackageIdentifier": "VideoLAN.VLC" },
-        { "PackageIdentifier": "ONLYOFFICE.DesktopEditors" }
+        { "PackageIdentifier": "ONLYOFFICE.DesktopEditors" },
+        { "PackageIdentifier": "Microsoft.VisualStudio.BuildTools" }
       ],
       "SourceDetails": {
         "Argument": "https://cdn.winget.microsoft.com/cache",
