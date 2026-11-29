@@ -734,7 +734,7 @@ Hibernation -Enable
 
 # Do not allow the computer to turn off the active network adapters to save power. Not recommended for laptops
 # Запретить отключение активных сетевых адаптеров для экономии энергии. Не рекомендуется для ноутбуков
-NetworkAdaptersSavePower -Disable
+# NetworkAdaptersSavePower -Disable
 
 # Allow the computer to turn off the active network adapters to save power (default value)
 # Разрешить отключение активных сетевых адаптеров для экономии энергии (значение по умолчанию)
