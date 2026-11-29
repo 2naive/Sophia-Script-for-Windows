@@ -117,7 +117,7 @@ ErrorReporting -Disable
 	Автоматически запускать средства устранения неполадок, а затем уведомлять
 	Чтобы заработала данная функция, уровень сбора диагностических данных ОС будет установлен на "Необязательные диагностические данные" и включится создание отчетов об ошибках Windows
 #>
-RecommendedTroubleshooting -Automatically
+# RecommendedTroubleshooting -Automatically
 
 <#
 	Ask me before running troubleshooters (default value)
@@ -178,7 +178,7 @@ WindowsWelcomeExperience -Hide
 
 # Get tips and suggestions when I use Windows (default value)
 # Получать советы и предложения при использовании Windows (значение по умолчанию)
-WindowsTips -Enable
+# WindowsTips -Enable
 
 # Do not get tips and suggestions when I use Windows
 # Не получать советы и предложения при использовании Windows
@@ -372,11 +372,11 @@ TaskbarWidgets -Hide
 
 # Hide the search on the taskbar
 # Скрыть поле или значок поиска на панели задач
-TaskbarSearch -Hide
+# TaskbarSearch -Hide
 
 # Show the search icon on the taskbar
 # Показать значок поиска на панели задач
-# TaskbarSearch -SearchIcon
+TaskbarSearch -SearchIcon
 
 # Show the search icon and label on the taskbar
 # Показать значок и метку поиска на панели задач
@@ -420,11 +420,11 @@ ClockInNotificationCenter -Show
 
 # Combine taskbar buttons and always hide labels (default value)
 # Объединить кнопки панели задач и всегда скрывать метки (значение по умолчанию)
-TaskbarCombine -Always
+# TaskbarCombine -Always
 
 # Combine taskbar buttons and hide labels when taskbar is full
 # Объединить кнопки панели задач и скрывать метки при переполнении панели задач
-# TaskbarCombine -Full
+TaskbarCombine -Full
 
 # Combine taskbar buttons and never hide labels
 # Объединить кнопки панели задач и никогда не скрывать метки
@@ -444,7 +444,7 @@ TaskbarEndTask -Enable
 
 # View the Control Panel icons by large icons
 # Просмотр иконок Панели управления как: крупные значки
-ControlPanelView -LargeIcons
+# ControlPanelView -LargeIcons
 
 # View the Control Panel icons by small icons
 # Просмотр иконок Панели управления как: маленькие значки
@@ -452,7 +452,7 @@ ControlPanelView -LargeIcons
 
 # View the Control Panel icons by category (default value)
 # Просмотр иконок Панели управления как: категория (значение по умолчанию)
-# ControlPanelView -Category
+ControlPanelView -Category
 
 # Set the default Windows mode to dark
 # Установить режим Windows по умолчанию на темный
@@ -584,7 +584,7 @@ StartAccountNotifications -Hide
 #region OneDrive
 # Uninstall OneDrive. The OneDrive user folder won't be removed if any files are found there
 # Удалить OneDrive. Папка пользователя OneDrive не будет удалена при обнаружении в ней файлов
-# OneDrive -Uninstall
+OneDrive -Uninstall
 
 # Install OneDrive (default value)
 # Установить OneDrive (значение по умолчанию)
@@ -598,7 +598,7 @@ StartAccountNotifications -Hide
 #region WSL
 # Enable Windows Subsystem for Linux (WSL), install the latest WSL Linux kernel version, and a Linux distribution using a pop-up form. An Internet connection is required
 # Установить подсистему Windows для Linux (WSL), последний пакет обновления ядра Linux и дистрибутив Linux, используя всплывающую форму. Требуется соединение с интернетом
-# Install-WSL
+Install-WSL
 #endregion WSL
 
 #region System
@@ -612,7 +612,7 @@ Install-DotNetRuntimes -Runtimes NET10, NET11
 
 # Enable Windows Sandbox. Restart needed
 # Включить Windows Sandbox. Необходима перезагрузка
-# WindowsSandbox -Enable
+WindowsSandbox -Enable
 
 # Disable Windows Sandbox (default value). Restart needed
 # Выключить Windows Sandbox (значение по умолчанию). Необходима перезагрузка
@@ -620,7 +620,7 @@ Install-DotNetRuntimes -Runtimes NET10, NET11
 
 # Turn on Storage Sense
 # Включить Контроль памяти
-StorageSense -Enable
+# StorageSense -Enable
 
 # Turn off Storage Sense (default value)
 # Выключить Контроль памяти (значение по умолчанию)
@@ -694,19 +694,19 @@ RestartNotification -Show
 
 # Restart as soon as possible to finish updating
 # Перезапустить устройство как можно быстрее, чтобы завершить обновление
-RestartDeviceAfterUpdate -Enable
+# RestartDeviceAfterUpdate -Enable
 
 # Don't restart as soon as possible to finish updating (default value)
 # Не перезапускать устройство как можно быстрее, чтобы завершить обновление (значение по умолчанию)
-# RestartDeviceAfterUpdate -Disable
+RestartDeviceAfterUpdate -Disable
 
 # Automatically adjust active hours for me based on daily usage
 # Автоматически изменять период активности для этого устройства на основе действий
-ActiveHours -Automatically
+# ActiveHours -Automatically
 
 # Manually adjust active hours (default value)
 # Вручную изменять период активности для этого устройства (значение по умолчанию)
-# ActiveHours -Manually
+ActiveHours -Manually
 
 # Do not get the latest updates as soon as they're available (default value)
 # Не получать последние обновления, как только они будут доступны (значение по умолчанию)
@@ -718,11 +718,11 @@ WindowsLatestUpdate -Disable
 
 # Disable hibernation. Not recommended for laptops
 # Отключить режим гибернации. Не рекомендуется для ноутбуков
-Hibernation -Disable
+# Hibernation -Disable
 
 # Enable hibernation (default value)
 # Включить режим гибернации (значение по умолчанию)
-# Hibernation -Enable
+Hibernation -Enable
 
 # Set power plan to "High performance". Not recommended for laptops
 # Установить схему управления питанием на "Высокая производительность". Не рекомендуется для ноутбуков
@@ -758,7 +758,7 @@ AppsLanguageSwitch -Enable
 
 # Change the location of user folders to the root of any drive using an interactive menu. User files and folders won't be moved to the new location
 # Изменить расположение пользовательских папок в корень любого диска на выбор с помощью интерактивного меню. Пользовательские файлы и папки не будут перемещены в новое расположение
-Set-UserShellFolderLocation -Root
+# Set-UserShellFolderLocation -Root
 
 # Select the location of user folders manually using a folder browser dialog. User files and folders won't be moved to the new location
 # Выбрать папки для расположения пользовательских папок вручную, используя диалог "Обзор папок". Пользовательские файлы и папки не будут перемещены в новое расположение
@@ -766,7 +766,7 @@ Set-UserShellFolderLocation -Root
 
 # Change the location of user folders to the default values. User files and folders won't be moved to the new location
 # Изменить расположение пользовательских папок на значения по умолчанию. Пользовательские файлы и папки не будут перемещены в новое расположение
-# Set-UserShellFolderLocation -Default
+Set-UserShellFolderLocation -Default
 
 # Save screenshots on the Desktop when pressing Windows+PrtScr or using Windows+Shift+S
 # Сохранять скриншоты по нажатию Windows+PrtScr или Windows+Shift+S на рабочий стол
@@ -857,11 +857,11 @@ SaveRestartableApps -Enable
 
 # Do not restore previous folder windows at logon (default value)
 # Не восстанавливать прежние окна папок при входе в систему (значение по умолчанию)
-RestorePreviousFolders -Disable
+# RestorePreviousFolders -Disable
 
 # Restore previous folder windows at logon
 # Восстанавливать прежние окна папок при входе в систему
-# RestorePreviousFolders -Enable
+RestorePreviousFolders -Enable
 
 <#
 	Register an app, calculate the hash, and associate it with an extension with the "How do you want to open this" pop-up hidden
@@ -963,7 +963,7 @@ XBOXGameTips -Disable
 	Включить планирование графического процессора с аппаратным ускорением. Необходима перезагрузка
 	Только при наличии дискретной видеокарты и WDDM версии 2.7 и выше
 #>
-GPUScheduling -Enable
+# GPUScheduling -Enable
 
 # Turn off hardware-accelerated GPU scheduling (default value). Restart needed
 # Выключить планирование графического процессора с аппаратным ускорением (значение по умолчанию). Необходима перезагрузка
@@ -978,7 +978,7 @@ GPUScheduling -Enable
 	Создать задание "Windows Cleanup" по очистке неиспользуемых файлов и обновлений Windows в Планировщике заданий.
 	Каждые 30 дней появляется интерактивное всплывающее уведомление
 #>
-CleanupTask -Register
+# CleanupTask -Register
 
 # Delete the "Windows Cleanup" and "Windows Cleanup Notification" scheduled tasks for cleaning up unused Windows files and updates
 # Удалить задания "Windows Cleanup" и "Windows Cleanup Notification" по очистке неиспользуемых файлов и обновлений Windows из Планировщика заданий
@@ -991,7 +991,7 @@ CleanupTask -Register
 	Создать задание "SoftwareDistribution" по очистке папки %SystemRoot%\SoftwareDistribution\Download в Планировщике заданий
 	Задание будет ждать, пока служба обновлений Windows не закончит работу. Задание выполняется каждые 90 дней
 #>
-SoftwareDistributionTask -Register
+# SoftwareDistributionTask -Register
 
 # Delete the "SoftwareDistribution" scheduled task for cleaning up the %SystemRoot%\SoftwareDistribution\Download folder
 # Удалить задание "SoftwareDistribution" по очистке папки %SystemRoot%\SoftwareDistribution\Download из Планировщика заданий
@@ -1004,7 +1004,7 @@ SoftwareDistributionTask -Register
 	Создать задание "Temp" в Планировщике заданий по очистке папки %TEMP%
 	Удаляться будут только файлы старше одного дня. Задание выполняется каждые 60 дней
 #>
-TempTask -Register
+# TempTask -Register
 
 # Delete the "Temp" scheduled task for cleaning up the %TEMP% folder
 # Удалить задание "Temp" по очистке папки %TEMP% из Планировщика заданий
@@ -1062,7 +1062,7 @@ SaveZoneInformation -Disable
 
 # Enable DNS-over-HTTPS using Cloudflare DNS
 # Включить DNS-over-HTTPS, используя DNS от Cloudflare
-DNSoverHTTPS -Cloudflare
+# DNSoverHTTPS -Cloudflare
 
 # Enable DNS-over-HTTPS using Google Public DNS
 # Включить DNS-over-HTTPS, используя DNS от Google Public DNS
@@ -1074,7 +1074,7 @@ DNSoverHTTPS -Cloudflare
 
 # Enable DNS-over-HTTPS using AdGuard DNS
 # Включить DNS-over-HTTPS, используя DNS от AdGuard
-# DNSoverHTTPS -AdGuard
+DNSoverHTTPS -AdGuard
 
 # Enable DNS-over-HTTPS using OpenDNS
 # Включить DNS-over-HTTPS, используя DNS от OpenDNS
@@ -1094,7 +1094,7 @@ DNSoverHTTPS -Cloudflare
 
 # Choose when to be notified about changes to your computer: never notify
 # Настройка уведомления об изменении параметров компьютера: никогда не уведомлять
-AdminApprovalMode -Never
+# AdminApprovalMode -Never
 
 # Choose when to be notified about changes to your computer: notify me only when apps try to make changes to my computer (default value)
 # Настройка уведомления об изменении параметров компьютера: уведомлять меня только при попытках приложений внести изменения в компьютер (значение по умолчанию)
