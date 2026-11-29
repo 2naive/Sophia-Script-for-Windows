@@ -81,4 +81,15 @@ Get-Service -Name $services -ErrorAction Ignore | ForEach-Object {
     $_ | Set-Service -StartupType Disabled
 }
 
+# --- 12. Defender: cloud protection on, never send file samples
+Set-MpPreference -MAPSReporting Advanced -SubmitSamplesConsent NeverSend
+Write-Host 'set  Defender: MAPSReporting = Advanced, SubmitSamplesConsent = NeverSend'
+
+# --- 13. Visual Studio / Build Tools: opt out of the Customer Experience Improvement Program
+Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\VisualStudio\SQM' OptIn 0
+
+# --- 14. Hyper-V (restart required; Pro and higher only)
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All -All -NoRestart | Out-Null
+Write-Host 'set  Hyper-V enabled (restart required)'
+
 Write-Host "`nDone. Sign out and back in for environment variables to take effect."
