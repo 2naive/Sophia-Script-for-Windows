@@ -82,8 +82,10 @@ Get-Service -Name $services -ErrorAction Ignore | ForEach-Object {
 }
 
 # --- 12. Defender: cloud protection on, never send file samples
-Set-MpPreference -MAPSReporting Advanced -SubmitSamplesConsent NeverSend
-Write-Host 'set  Defender: MAPSReporting = Advanced, SubmitSamplesConsent = NeverSend'
+# Written as policy: O&O ShutUp10++ (S012) sets SpyNetReporting = 0 as policy, and a policy overrides Set-MpPreference
+$p = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet'
+Set-Reg $p SpyNetReporting 2
+Set-Reg $p SubmitSamplesConsent 2
 
 # --- 13. Visual Studio / Build Tools: opt out of the Customer Experience Improvement Program
 Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\VisualStudio\SQM' OptIn 0
